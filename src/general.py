@@ -7,6 +7,7 @@ class General():
     def __init__(self, maze, state):
         self.maze = maze
         self.state = state
+        self.eatable_ghosts = False
 
 
     def initialize_ghosts(self):
@@ -87,13 +88,29 @@ class General():
         for color in ['yellow', 'blue']:
             ghosts[color].intelligence(self.return_random_tuple())
 
+    def scared_ghosts_path(self, ghosts):
+        targets = self.get_maze_corners((self.maze.rows, self.maze.cols))
+        for i, ghost in enumerate(ghosts):
+            ghosts[ghost].intelligence(targets[i])
+
+    def manhattan_distance(self, pos1, pos2):
+        return abs(pos1[0] - pos2[0]) + abs(pos1[1] - pos2[1])
+
+    def one_to_center(self, ghosts, pacman_position):
+        min = ("none", 100)
+        for ghost in ghosts:
+            distance = self.manhattan_distance(ghosts[ghost].grid_position, pacman_position)
+            if distance < min[1]:
+                min = (ghost, distance)
+        ghosts[min[0]].intelligence(self.maze.get_center())
+
     def move_ghosts(self, ghosts):
         for ghost in ghosts:
             ghosts[ghost].move()
 
-    def display_ghosts(self, ghosts, screen):
+    def display_ghosts(self, ghosts, screen, scared):
         for ghost in ghosts:
-            ghosts[ghost].display_ghost(screen)
+            ghosts[ghost].display_ghost(screen, scared)
 
     @staticmethod
     def get_maze_corners(maze_size):
@@ -103,12 +120,15 @@ class General():
     @staticmethod
     def ghost_collision(pacman_position, ghosts, game):
         for ghost in ghosts:
+            if ghosts[ghost].just_respawned:
+                continue
             if ghosts[ghost].grid_position == pacman_position:
-                return True
+                return (True, ghost)
+        return (False, None)
 
     def gums_collision(self, pacman_position, object):
 
-        normal, super = False, False
+        normal, super, he_ate = False, False, False
         if object == "normal":
             gums = self.maze.gums
             normal = True
@@ -118,6 +138,7 @@ class General():
 
         for gum in gums[:]:
             if pacman_position == (gum.row, gum.col):
+                he_ate = True
                 gums.remove(gum)
                 if super:
                     self.state.update_score("super")
@@ -125,4 +146,4 @@ class General():
                     self.state.update_score("normal")
                 print(self.state.score)
         
-        return gums
+        return (gums, he_ate)

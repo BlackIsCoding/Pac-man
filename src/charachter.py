@@ -1,5 +1,6 @@
 import pygame
 from maze import WEST, NORTH, EAST, SOUTH, TILE_SIZE, HUD_HEIGHT
+import time
 
 class Pacman():
     def __init__(self, maze):
@@ -8,6 +9,10 @@ class Pacman():
         self.direction = None
         self.move_delay = 200
         self.last_move_time = 0
+        self.animation_delay = 150
+        self.is_open = True
+        self.image_direction = "right"
+        self.last_animation_time = time.perf_counter()
         self.load_images()
         self.update_position()
 
@@ -17,7 +22,7 @@ class Pacman():
             "right": pygame.image.load("../assets/pac_man_open_right.png"),
             "left": pygame.image.load("../assets/pac_man_open_left.png"),
             "up": pygame.image.load("../assets/pac_man_open_up.png"),
-            "down": pygame.image.load("../assets/pac_man_open_down.png"),
+            "down": pygame.image.load("../assets/pac_man_open_down.png")
         }
 
         for direction in self.assets:
@@ -38,10 +43,8 @@ class Pacman():
         current_time = pygame.time.get_ticks()
         if self.direction is None:
             return
-
         if current_time - self.last_move_time < self.move_delay:
             return
-
         if self.maze.can_move(self.row, self.col, self.direction):
             if self.direction == EAST:
                 self.col += 1
@@ -58,19 +61,35 @@ class Pacman():
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_RIGHT:
                 self.direction = EAST
+                self.image_direction = "right"
                 self.image = self.assets["right"]
 
             elif event.key == pygame.K_LEFT:
                 self.direction = WEST
+                self.image_direction = "left"
                 self.image = self.assets["left"]
 
             elif event.key == pygame.K_UP:
                 self.direction = NORTH
+                self.image_direction = "up"
                 self.image = self.assets["up"]
 
             elif event.key == pygame.K_DOWN:
                 self.direction = SOUTH
+                self.image_direction = "down"
                 self.image = self.assets["down"]
 
     def respawn(self):
         self.row, self.col = self.maze.get_center()
+
+    def animate(self):
+        current_time = time.perf_counter()
+
+        if current_time - self.last_animation_time >= self.animation_delay / 1000:
+            self.is_open = not self.is_open
+            self.last_animation_time = current_time
+
+        if self.is_open:
+            self.image = self.assets[self.image_direction]
+        else:
+            self.image = self.assets["closed"]

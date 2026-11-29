@@ -38,10 +38,10 @@ class Final_Score(Screen):
         # The score is a number, so we must draw it ourselves.
         # Change 450 to match your picture.
         self.score_text = self.font.render(str(score), True, YELLOW)
-        self.score_rect = self.score_text.get_rect(midtop=(middle, 450))
+        self.score_rect = self.score_text.get_rect(midtop=(middle, 690))
 
-        self.typed_center = (middle, int(HEIGHT * 0.65))
-        self.save_button = Button(SAVE_BUTTON, (middle, 900))
+        self.typed_center = (middle, int(HEIGHT * 0.69))
+        self.save_button = Button(SAVE_BUTTON, (middle, 1050))
 
 
     def handle_event(self, event):

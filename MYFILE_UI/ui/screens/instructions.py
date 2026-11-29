@@ -13,10 +13,10 @@ class InstructionsScreen(Screen):
     def __init__(self) -> None:
         """Load the picture and create the back button."""
         super().__init__()
-        logo = load_image(INSTRUCTIONS_LOGO, alpha=True)
-        width, height = logo.get_size()
-        self.logo = pygame.transform.scale(
-            logo, (int(width * 1.2), int(height * 1.2)))
+        self.logo = load_image(INSTRUCTIONS_LOGO, alpha=True)
+        # width, height = logo.get_size()# fix size of img without transform.scale
+        # logo = pygame.transform.scale(
+        #     logo, (int(width * 1.2), int(height * 1.2)))
         self.logo_rect = self.logo.get_rect(midtop=(WIDTH // 2, 90))
         self.back_button = Button(BACK_BUTTON, (WIDTH // 2, 700))
 

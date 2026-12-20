@@ -2,6 +2,7 @@ from ghost import Ghost
 import pygame
 import random
 from maze import NORTH, WEST, EAST, SOUTH
+import assets
 
 class General():
     def __init__(self, maze, state):
@@ -16,7 +17,16 @@ class General():
         ghosts = {}
 
         for color in colors:
-            string = f"../assets/ghost_{color}.png"
+
+            if color == 'pink':
+                string = assets.GHOST_PINK
+            elif color == 'red':
+                string = assets.GHOST_RED
+            elif color == 'yellow':
+                string = assets.GHOST_YELLOW
+            else:
+                string = assets.GHOST_BLUE
+
             ghosts[color] = pygame.image.load(string)
             ghosts[color] = pygame.transform.smoothscale(ghosts[color], (24, 24))
 

@@ -1,6 +1,7 @@
 import pygame
 from maze import WEST, NORTH, EAST, SOUTH, TILE_SIZE, HUD_HEIGHT
 import time
+import assets
 
 class Pacman():
     def __init__(self, maze):
@@ -18,11 +19,11 @@ class Pacman():
 
     def load_images(self):
         self.assets = {
-            "closed": pygame.image.load("../assets/pac_man_close.png"),
-            "right": pygame.image.load("../assets/pac_man_open_right.png"),
-            "left": pygame.image.load("../assets/pac_man_open_left.png"),
-            "up": pygame.image.load("../assets/pac_man_open_up.png"),
-            "down": pygame.image.load("../assets/pac_man_open_down.png")
+            "closed": pygame.image.load(assets.PAC_MAN_CLOSE),
+            "right": pygame.image.load(assets.PAC_MAN_OPEN_RIGHT),
+            "left": pygame.image.load(assets.PAC_MAN_OPEN_LEFT),
+            "up": pygame.image.load(assets.PAC_MAN_OPEN_UP),
+            "down": pygame.image.load(assets.PAC_MAN_OPEN_DOWN)
         }
 
         for direction in self.assets:

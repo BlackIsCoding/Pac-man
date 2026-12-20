@@ -1,7 +1,6 @@
 import pygame
-import sys
-from maze import Maze, MAZE_GRID
 import time
+import assets
 
 
 
@@ -15,11 +14,11 @@ class Ghost():
         self.maze = maze
         self.respawn = position
 
-        self.scared_png = pygame.image.load("../assets/ghost_eatble.png")
+        self.scared_png = pygame.image.load(assets.GHOST_EATBLE)
         self.scared_png = pygame.transform.smoothscale(self.scared_png, (24, 24))
         self.scared_start = time.perf_counter()
 
-        self.respawn_png = pygame.image.load("../assets/ghost_respawn.png")
+        self.respawn_png = pygame.image.load(assets.GHOST_RESPAWN)
         self.respawn_png = pygame.transform.smoothscale(self.respawn_png, (27, 27))
         
         self.ghost_last_move = 0

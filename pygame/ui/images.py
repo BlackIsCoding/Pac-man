@@ -5,6 +5,29 @@ from pathlib import Path
 import pygame
 
 
+_SCALE_CACHE: dict[tuple[int, int, int, int], pygame.Surface] = {}
+
+
+def scale_nearest(surface: pygame.Surface, size: tuple[int, int]) -> pygame.Surface:
+    """Scale a surface once with nearest-neighbour sampling."""
+    width, height = size
+    source_width = surface.get_width()
+    source_height = surface.get_height()
+    key = (id(surface), source_width, source_height, width * 100000 + height)
+    cached = _SCALE_CACHE.get(key)
+    if cached is not None:
+        return cached
+
+    scaled = pygame.Surface((width, height), pygame.SRCALPHA)
+    for y in range(height):
+        source_y = y * source_height // height
+        for x in range(width):
+            source_x = x * source_width // width
+            scaled.set_at((x, y), surface.get_at((source_x, source_y)))
+    _SCALE_CACHE[key] = scaled
+    return scaled
+
+
 class AssetError(Exception):
     """Raised when an image file is missing or cannot be read."""
 

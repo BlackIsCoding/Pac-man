@@ -20,6 +20,7 @@ from config import (
     SILVER,
     BRONZE,
     )
+from ui.bitmap_font import render as render_text
 
 class HighscoreStore():
     """A list of (name, score) pairs, saved to a JSON file."""
@@ -83,7 +84,6 @@ class Scores_Board(Screen):
         """Create the fonts and the back button."""
         super().__init__()
         self.store = store
-        self.font = pygame.font.Font(None, 48)
         self.back_button = Button(BACK_BUTTON, (WIDTH // 2, 900))
         
         self.logo = Load_image(SCORES_TEMPLATE)
@@ -111,7 +111,7 @@ class Scores_Board(Screen):
         surface.blit(self.logo.image, (self.logo_x, self.logo_y))
 
         if not self.scores:
-            text = self.font.render("No scores yet", True, YELLOW)
+            text = render_text("No scores yet", YELLOW, 6)
             text_x = WIDTH // 2 - text.get_width() // 2
             text_y = 350
 
@@ -121,15 +121,13 @@ class Scores_Board(Screen):
             color = medals[rank] if rank < 3 else WHITE
             y = FIRST_ROW_Y + (rank - 1) * ROW_HEIGHT
             
-            rank_text = self.font.render(f"__{rank + 1}__", True, color)
-            surface.blit(rank_text, (510, y))    
-            
-            name_text = self.font.render(name, True, color)
+            rank_text = render_text(f"__{rank + 1}__", color, 5)
+            surface.blit(rank_text, (510, y))
+
+            name_text = render_text(name, color, 5)
             surface.blit(name_text, (LEFT + 270, y))
-            
-            score_text = self.font.render(
-                str(self.scores[name]), True, color)
-            
+
+            score_text = render_text(str(self.scores[name]), color, 5)
 
             score_x = RIGHT + 100 - score_text.get_width()
             surface.blit(score_text, (score_x, y))
